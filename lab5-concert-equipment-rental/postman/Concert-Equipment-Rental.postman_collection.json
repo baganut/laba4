@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "Concert Equipment Rental (Lab 4)",
+    "description": "Коллекция для демонстрации лабораторной работы №4. Все запросы идут через Gateway (порт 8080).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Get Catalog",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/equipment",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "equipment"]
+        }
+      }
+    },
+    {
+      "name": "2. Create Booking (Happy Path)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "key-success-001"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": \"usr-10\",\n  \"startAt\": \"2026-12-10T10:00:00Z\",\n  \"endAt\": \"2026-12-12T22:00:00Z\",\n  \"deliveryAddress\": \"Москва, ул. Примерная, 10\",\n  \"items\": [\n    { \"equipmentId\": \"eq-101\", \"quantity\": 2 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/bookings",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "bookings"]
+        }
+      }
+    },
+    {
+      "name": "3. Get Booking by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/bookings/{{bookingId}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "bookings", "{{bookingId}}"]
+        }
+      }
+    },
+    {
+      "name": "4. Create Booking (Idempotency check)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "key-success-001"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": \"usr-10\",\n  \"items\": [\n    { \"equipmentId\": \"eq-101\", \"quantity\": 2 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/bookings",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "bookings"]
+        }
+      }
+    }
+  ]
+}

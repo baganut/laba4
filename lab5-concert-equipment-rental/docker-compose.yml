@@ -1,0 +1,45 @@
+version: "3.8"
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: concert-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Раскомментируйте, когда захотите поднимать сервисы через Docker
+  # catalog-service:
+  #   build: ./services/catalog-service
+  #   ports: ["8081:8081"]
+  #   depends_on: [rabbitmq]
+  #   environment:
+  #     SPRING_RABBITMQ_HOST: rabbitmq
+
+  # inventory-service:
+  #   build: ./services/inventory-service
+  #   ports: ["8082:8082"]
+  #   depends_on: [rabbitmq]
+
+  # booking-service:
+  #   build: ./services/booking-service
+  #   ports: ["8083:8083"]
+  #   depends_on: [rabbitmq, catalog-service, inventory-service, payment-service]
+
+  # payment-service:
+  #   build: ./services/payment-service
+  #   ports: ["8084:8084"]
+  #   depends_on: [rabbitmq]
+
+  # gateway:
+  #   build: ./services/gateway
+  #   ports: ["8080:8080"]
+  #   depends_on: [catalog-service, booking-service]
